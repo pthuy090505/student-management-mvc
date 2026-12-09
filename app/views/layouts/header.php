@@ -11,6 +11,16 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php?action=students">QLSV MVC</a>
+        <?php if (isset($_SESSION['user'])): ?>
+            <div class="navbar-nav me-auto flex-row gap-3">
+                <a class="nav-link text-white" href="index.php?action=students">Sinh viên</a>
+                <a class="nav-link text-white" href="index.php?action=classes">Quản lý lớp</a>
+                <a class="nav-link text-white" href="index.php?action=majors">Chuyên ngành</a>
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                    <a class="nav-link text-white" href="index.php?action=users">Tài khoản</a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
         <div class="d-flex align-items-center text-white">
             <?php if (isset($_SESSION['user'])): ?>
                 <span class="me-3">Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['username']) ?></strong> (<?= htmlspecialchars($_SESSION['user']['role']) ?>)</span>
